@@ -113,7 +113,7 @@ main h2{font-family:var(--font-display);font-weight:600;font-size:clamp(1.5rem,3
 .project summary:hover .name,.project[open] summary .name{color:var(--accent)}
 .project[open] .chev{transform:rotate(45deg)}
 .body{padding:0 0 1.6rem;max-width:62ch}
-.body p+p,.body ul+p,.body p+ul,.body .example+p{margin-top:.75rem}
+.body p+p,.body ul+p,.body p+ul,.body .check+p{margin-top:.75rem}
 .body ul{padding-left:1.1rem}
 .body li+li{margin-top:.35rem}
 .body .stack{margin-top:1rem;font-family:var(--font-mono);font-size:.75rem;color:var(--soft)}
@@ -124,14 +124,24 @@ main h2{font-family:var(--font-display);font-weight:600;font-size:clamp(1.5rem,3
 @keyframes open{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 @media (max-width:560px){.project summary{grid-template-columns:1fr auto}.project .meta{display:none}}
 
-/* Mizan example verdict */
-.example{margin-top:1.1rem;border:1px solid var(--border);border-radius:6px;overflow:hidden}
-.example .said{padding:.8rem 1rem;background:var(--surface);font-size:.92rem}
-.example .ar{font-family:var(--font-arabic);font-size:1.35rem;unicode-bidi:isolate}
-.example .real{padding:.8rem 1rem;background:var(--fake-soft);border-left:3px solid var(--fake);font-size:.92rem}
-.example .real strong{color:var(--fake)}
-.example .real .ar{display:block;direction:rtl;text-align:right;margin-top:.3rem}
-.example .cap{display:block;font-family:var(--font-mono);font-size:.7rem;color:var(--soft);margin-bottom:.2rem}
+/* Mizan live check */
+.check{margin-top:1.1rem;border:1px solid var(--border);border-radius:6px;background:var(--surface);padding:1rem}
+.check label{display:block;font-family:var(--font-mono);font-size:.72rem;color:var(--soft);margin-bottom:.4rem}
+.check textarea{width:100%;min-height:5.2rem;resize:vertical;border:1px solid var(--border);border-radius:6px;background:var(--bg);color:var(--fg);padding:.65rem .8rem;font:400 .95rem/1.7 var(--font-body)}
+.check textarea:focus{outline:none;border-color:var(--accent)}
+.check-row{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;margin-top:.7rem}
+.check-btn{font:500 .9rem var(--font-body);background:var(--accent);color:var(--bg);border:0;border-radius:6px;padding:.5rem 1.05rem;cursor:pointer}
+.check-btn:hover{filter:brightness(1.1)}
+.check-btn:disabled{opacity:.6;cursor:progress}
+.check-note{font-size:.8rem;color:var(--soft)}
+.verdict{margin-top:.8rem;padding:.75rem .9rem;border-radius:6px;font-size:.92rem;border-left:3px solid var(--verified);background:color-mix(in srgb,var(--verified) 9%,transparent)}
+.verdict.bad{border-left-color:var(--fake);background:var(--fake-soft)}
+.verdict strong{color:var(--verified)}
+.verdict.bad strong{color:var(--fake)}
+.verdict .q{display:block;font-family:var(--font-mono);font-size:.7rem;color:var(--soft);margin-bottom:.15rem}
+.verdict .ar{display:block;font-family:var(--font-arabic);font-size:1.35rem;direction:rtl;text-align:right;margin-top:.3rem;line-height:1.8}
+.verdict .tr{display:block;font-size:.85rem;color:var(--muted);margin-top:.1rem}
+@media (prefers-reduced-motion:no-preference){.verdict{animation:open .25s ease-out}}
 
 /* footer */
 footer{margin-top:clamp(4rem,9vw,6rem);padding:2.5rem 0;background:var(--paper-tint);border-top:1px solid var(--border);color:var(--muted);font-size:.95rem}
@@ -162,7 +172,7 @@ dialog.cmd::backdrop{background:rgba(15,15,26,.35)}
   @page{size:A4;margin:12mm 15mm}
   :root,[data-theme="dark"]{--bg:#fff;--surface:#fff;--fg:#111;--muted:#333;--soft:#666;--border:#ccc;--accent:#1d4ed8;--fake-soft:#fff;--paper-tint:#fff}
   body{font-size:9pt;line-height:1.38}
-  nav,.skip,.foot-actions,dialog,.toast,.example,.chev,.screen-only{display:none!important}
+  nav,.skip,.foot-actions,dialog,.toast,.check,.chev,.screen-only{display:none!important}
   .print-only{display:block}
   .wrap{max-width:none;padding:0}
   header{display:block;padding:0 0 3mm}
@@ -183,7 +193,7 @@ dialog.cmd::backdrop{background:rgba(15,15,26,.35)}
   .project .meta{display:inline!important;font-size:8pt}
   .project .one{display:none}
   .body{padding:0;max-width:none;animation:none!important}
-  .body p+p,.body ul+p,.body p+ul,.body .example+p{margin-top:1mm}
+  .body p+p,.body ul+p,.body p+ul,.body .check+p{margin-top:1mm}
   .body li+li{margin-top:.3mm}
   .body .stack{margin-top:1mm;font-size:8pt}
   .body .links{margin-top:.5mm;gap:4mm}
@@ -234,11 +244,16 @@ dialog.cmd::backdrop{background:rgba(15,15,26,.35)}
     </summary>
     <div class="body">
       <p>AI chatbots quote Quran verses that do not exist. The Arabic looks right and often comes with a real surah and ayah number, so most readers cannot tell. I built Mizan so anyone, and any masjid or Islamic app, can check before sharing.</p>
-      <div class="example" role="figure" aria-label="Example check">
-        <div class="said"><span class="cap">An AI wrote</span><span class="ar" lang="ar" dir="rtl">إِنَّ اللَّهَ غَفُورٌ وَدُودٌ</span> (Surah Al-Buruj 85:14)</div>
-        <div class="real"><span class="cap">Mizan</span><strong>Not in the Quran.</strong> The reference is real, but 85:14 says:<span class="ar" lang="ar">وَهُوَ ٱلْغَفُورُ ٱلْوَدُودُ</span></div>
+      <div class="check">
+        <label for="mizanInput">Paste what an AI told you, or try this example.</label>
+        <textarea id="mizanInput" dir="auto" spellcheck="false">The Quran says: "إِنَّ اللَّهَ غَفُورٌ وَدُودٌ" (Surah Al-Buruj 85:14)</textarea>
+        <div class="check-row">
+          <button class="check-btn" id="mizanRun" type="button">Check it</button>
+          <span class="check-note" id="mizanNote">Runs in your browser. The first check downloads the Quran text, about 1 MB.</span>
+        </div>
+        <div id="mizanOut" role="status" aria-live="polite"></div>
       </div>
-      <p>It compares text against all 6,236 verses of the Uthmani Quran, shows the real verse when the wording is wrong, and works offline. It ships as a web app, an npm library and a self-hostable API, open source under MIT. Every verse is in the test suite, along with 1,953 generated fakes, and none of the fakes pass.</p>
+      <p>It checks each quote in an answer against all 6,236 verses, in Uthmani and modern spelling, and checks the surah and ayah too. It ships as a web app, an npm library and an API, open source under MIT. I tested it on every verse, written both ways, and nearly 5,000 generated fakes. None passed.</p>
       <p class="stack">TypeScript, Python, FastAPI, PWA</p>
       <div class="links">
         <a href="https://azri.work/mizan-checker/" data-print="azri.work/mizan-checker">try the checker</a>
@@ -383,6 +398,72 @@ projects.forEach(d => d.addEventListener('toggle', () => {
   else if (location.hash === '#' + d.id) history.replaceState(null, '', location.pathname + location.search);
 }));
 
+/* Mizan live check: loads the same engine the tests run, only when used */
+let mizan = null, mizanLoading = null;
+function loadMizan() {
+  if (mizan) return Promise.resolve(mizan);
+  if (!mizanLoading) {
+    mizanLoading = new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = '/mizan-checker/mizan.js';
+      s.onload = () => { try { mizan = new window.Mizan.QuranValidator(); resolve(mizan); } catch (e) { reject(e); } };
+      s.onerror = () => reject(new Error('load failed'));
+      document.head.append(s);
+    }).catch((e) => { mizanLoading = null; throw e; });
+  }
+  return mizanLoading;
+}
+function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+function arabic(text) { const e = el('span', 'ar', text); e.lang = 'ar'; return e; }
+function renderVerdicts(result) {
+  const out = $('mizanOut');
+  out.replaceChildren();
+  if (!result.quotes.length) {
+    const v = el('div', 'verdict bad');
+    v.append(el('strong', null, 'No Arabic found. '), 'Paste the Arabic quote, or the whole answer that contains it.');
+    out.append(v);
+    return;
+  }
+  const many = result.quotes.length > 1;
+  result.quotes.forEach((q, i) => {
+    const ok = q.validation.isValid, ref = q.referenceCheck;
+    const good = ok && (ref === 'matches' || ref === 'none');
+    const v = el('div', 'verdict' + (good ? '' : ' bad'));
+    if (many) v.append(el('span', 'q', `Quote ${i + 1} of ${result.quotes.length}`));
+    const found = q.validation.reference;
+    if (!ok) {
+      v.append(el('strong', null, 'Not in the Quran. '));
+      if (ref === 'mismatch') { v.append(`The reference is real, but ${q.citedReference} says:`, arabic(q.citedText)); if (q.citedTranslation) v.append(el('span', 'tr', q.citedTranslation.trim().replace(/[\s,;:\-–]+$/, '.'))); }
+      else if (ref === 'not_found') v.append(`It also cites ${q.citedReference}, which does not exist.`);
+      else v.append('This wording does not appear in any verse.');
+    } else if (ref === 'mismatch') {
+      v.append(el('strong', null, 'Real verse, wrong reference. '), `It is ${found}, not ${q.citedReference}.`);
+    } else if (ref === 'not_found') {
+      v.append(el('strong', null, 'Real verse, wrong reference. '), `It is ${found}. ${q.citedReference} does not exist.`);
+    } else {
+      v.append(el('strong', null, 'Real verse. '), ref === 'matches' ? `${q.citedReference}, cited correctly.` : `Found at ${found}.`);
+    }
+    out.append(v);
+  });
+}
+async function runMizan() {
+  const btn = $('mizanRun'), text = $('mizanInput').value;
+  if (!text.trim()) { $('mizanInput').focus(); return; }
+  btn.disabled = true;
+  const first = !mizan;
+  if (first) btn.textContent = 'Loading the Quran text…';
+  try {
+    const v = await loadMizan();
+    renderVerdicts(v.validateAnswer(text));
+  } catch (e) {
+    $('mizanOut').replaceChildren(el('div', 'verdict bad', 'Could not load the checker. Check your connection and try again.'));
+  } finally {
+    btn.disabled = false; btn.textContent = 'Check it';
+  }
+}
+$('mizanRun').addEventListener('click', runMizan);
+$('mizanInput').addEventListener('keydown', (e) => { if ((e.metaKey || e.ctrlKey) && e.key === 'Enter') { e.preventDefault(); runMizan(); } });
+
 /* print as CV: open every project while printing, then put them back */
 let wasOpen = [];
 addEventListener('beforeprint', () => { wasOpen = projects.map(d => d.open); projects.forEach(d => { d.open = true; }); });
@@ -393,6 +474,7 @@ $('printCv').addEventListener('click', () => print());
 const go = (url) => () => { location.href = url; };
 const commands = [
   { label: 'Open Mizan', hint: 'project', run: () => openProject('mizan') },
+  { label: 'Check a Quran quote', hint: 'Mizan', run: () => { openProject('mizan'); setTimeout(() => $('mizanInput').focus(), 350); } },
   { label: 'Open MachineIQ', hint: 'project', run: () => openProject('machineiq') },
   { label: 'Open Insect study', hint: 'project', run: () => openProject('insects') },
   { label: 'Open PainPoint', hint: 'project', run: () => openProject('painpoint') },
