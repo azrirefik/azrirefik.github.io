@@ -140,6 +140,10 @@ main h2{font-family:var(--font-display);font-weight:600;font-size:clamp(1.5rem,3
 .verdict.bad strong{color:var(--fake)}
 .verdict .q{display:block;font-family:var(--font-mono);font-size:.7rem;color:var(--soft);margin-bottom:.15rem}
 .verdict .ar{display:block;font-family:var(--font-arabic);font-size:1.35rem;direction:rtl;text-align:right;margin-top:.3rem;line-height:1.8}
+.tr-credit{display:block;font-size:.75rem;color:var(--muted);margin-top:.35rem}
+.tr-notes{font-size:.8rem;color:var(--muted);margin-top:.35rem}
+.tr-notes summary{cursor:pointer}
+.tr-notes div{white-space:pre-line}
 .verdict .tr{display:block;font-size:.85rem;color:var(--muted);margin-top:.1rem}
 @media (prefers-reduced-motion:no-preference){.verdict{animation:open .25s ease-out}}
 
@@ -415,6 +419,24 @@ function loadMizan() {
 }
 function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 function arabic(text) { const e = el('span', 'ar', text); e.lang = 'ar'; return e; }
+/* QuranEnc's terms: translation unchanged, with footnotes, source and version */
+function translation(q) {
+  const box = el('div', 'tr-box'), src = window.Mizan.TRANSLATION_SOURCE;
+  box.append(el('span', 'tr', q.citedTranslation));
+  if (q.citedTranslationNotes) {
+    const d = el('details', 'tr-notes');
+    d.append(el('summary', null, 'Footnotes'), el('div', null, q.citedTranslationNotes));
+    box.append(d);
+  }
+  if (src) {
+    const a = el('a', null, src.source);
+    a.href = src.url; a.target = '_blank'; a.rel = 'noopener';
+    const c = el('span', 'tr-credit');
+    c.append(`${src.name}, ${src.publisher}. Source: `, a, `, version ${src.version}`);
+    box.append(c);
+  }
+  return box;
+}
 function renderVerdicts(result) {
   const out = $('mizanOut');
   out.replaceChildren();
@@ -433,7 +455,7 @@ function renderVerdicts(result) {
     const found = q.validation.reference;
     if (!ok) {
       v.append(el('strong', null, 'Not in the Quran. '));
-      if (ref === 'mismatch') { v.append(`The reference is real, but ${q.citedReference} says:`, arabic(q.citedText)); if (q.citedTranslation) v.append(el('span', 'tr', q.citedTranslation.trim().replace(/[\s,;:\-–]+$/, '.'))); }
+      if (ref === 'mismatch') { v.append(`The reference is real, but ${q.citedReference} says:`, arabic(q.citedText)); if (q.citedTranslation) v.append(translation(q)); }
       else if (ref === 'not_found') v.append(`It also cites ${q.citedReference}, which does not exist.`);
       else v.append('This wording does not appear in any verse.');
     } else if (ref === 'mismatch') {
